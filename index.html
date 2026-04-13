@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Books Point</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-book-open"></i></div>
+      <div>
+        <div class="brand-title">Books Point</div>
+        <div class="brand-sub">Library Console</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="home"><i class="fa-solid fa-house"></i> Home</button>
+      <button class="nav-btn" data-view="dashboard"><i class="fa-solid fa-chart-simple"></i> Dashboard</button>
+      <button class="nav-btn" data-view="books"><i class="fa-solid fa-book"></i> Books</button>
+      <button class="nav-btn" data-view="members"><i class="fa-solid fa-user-group"></i> Members</button>
+      <button class="nav-btn" data-view="borrow"><i class="fa-solid fa-right-left"></i> Borrow / Return</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title" id="pageTitle">Home</h1>
+        <p class="page-sub">A modern bookstore-style library DBMS interface.</p>
+      </div>
+
+      <div class="top-actions">
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="globalSearch" placeholder="Search by book title..." />
+        </div>
+
+        <!-- AUTH CHIP + DROPDOWN -->
+        <div class="auth-wrap">
+          <button class="userchip" id="userChipBtn" type="button">
+            <span class="dot"></span>
+            <span id="userChipText">Not logged in</span>
+            <i class="fa-solid fa-chevron-down" style="margin-left:6px;"></i>
+          </button>
+
+          <div class="auth-panel hidden" id="authPanel">
+            <div class="auth-title">Account</div>
+            <div class="muted" id="authStatus" style="margin-bottom:10px;">Not logged in</div>
+
+            <div class="field">
+              <label>Email</label>
+              <input id="authEmail" type="email" placeholder="email@example.com" />
+            </div>
+
+            <div class="field">
+              <label>Password</label>
+              <input id="authPass" type="password" placeholder="••••••••" />
+            </div>
+
+            <div class="auth-actions">
+              <button class="btn primary" id="loginBtn" type="button">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+              </button>
+              <button class="btn ghost" id="signupBtn" type="button">
+                <i class="fa-solid fa-user-plus"></i> Sign up
+              </button>
+              <button class="btn ghost" id="logoutBtn" type="button">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+              </button>
+            </div>
+
+            <div class="muted" style="margin-top:10px; font-size:12px;">
+              Tip: For demo, you can sign up then login.
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <!-- HOME -->
+      <section class="view" id="view-home">
+        <div class="home-hero">
+          <div class="home-left">
+            <div class="home-badge">
+              <i class="fa-solid fa-sparkles"></i>
+              <span>Books Point • Library Console</span>
+            </div>
+
+            <h2 class="home-title">
+              Discover, manage, and borrow<br/>
+              books in a <span>beautiful catalog</span>.
+            </h2>
+
+            <p class="home-sub">
+              A modern Library Database Management System with a bookstore-style interface.
+              Track members, manage inventory, and handle borrowing smoothly.
+            </p>
+
+            <div class="home-actions">
+              <a class="btn primary" href="#" data-jump="books">
+                <i class="fa-solid fa-book"></i> Browse Books
+              </a>
+              <a class="btn" href="#" data-jump="members">
+                <i class="fa-solid fa-user-plus"></i> Add Member
+              </a>
+            </div>
+
+            <div class="home-stats">
+              <div class="home-stat">
+                <div class="k" id="statBooksHome">—</div>
+                <div class="t">Books</div>
+              </div>
+              <div class="home-stat">
+                <div class="k" id="statMembersHome">—</div>
+                <div class="t">Members</div>
+              </div>
+              <div class="home-stat">
+                <div class="k" id="statBorrowedHome">—</div>
+                <div class="t">Borrowed</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-right">
+            <div class="home-gallery">
+              <div class="g-card big">
+                <div class="g-top">
+                  <span class="g-pill">Featured</span>
+                  <span class="g-pill">New arrivals</span>
+                </div>
+                <div class="g-books">
+                  <div class="cover"></div>
+                  <div class="cover"></div>
+                  <div class="cover"></div>
+                  <div class="cover"></div>
+                </div>
+                <div class="g-bottom">
+                  <div class="muted">Browse your collection like an online bookstore ✨</div>
+                </div>
+              </div>
+
+              <div class="g-card small">
+                <div class="g-mini-title">Quick Borrow</div>
+                <div class="muted">Go to Borrow/Return and issue a book.</div>
+                <a class="btn primary" href="#" data-jump="borrow" style="margin-top:10px;">
+                  <i class="fa-solid fa-right-left"></i> Borrow / Return
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="view hidden" id="view-dashboard">
+        <div class="cards">
+          <div class="card">
+            <div class="card-ico"><i class="fa-solid fa-book"></i></div>
+            <div>
+              <div class="card-label">Total Books</div>
+              <div class="card-value" id="statBooks">—</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-ico"><i class="fa-solid fa-user-group"></i></div>
+            <div>
+              <div class="card-label">Total Members</div>
+              <div class="card-value" id="statMembers">—</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-ico"><i class="fa-solid fa-right-left"></i></div>
+            <div>
+              <div class="card-label">Borrowed Now</div>
+              <div class="card-value" id="statBorrowed">—</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-ico"><i class="fa-solid fa-bookmark"></i></div>
+            <div>
+              <div class="card-label">Reservations</div>
+              <div class="card-value" id="statRes">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Quick actions</h2>
+            <span class="muted">Fast workflow</span>
+          </div>
+
+          <div class="quick">
+            <a class="quick-btn" href="#" data-jump="books"><i class="fa-solid fa-plus"></i> Add Book</a>
+            <a class="quick-btn" href="#" data-jump="members"><i class="fa-solid fa-user-plus"></i> Add Member</a>
+            <a class="quick-btn" href="#" data-jump="borrow"><i class="fa-solid fa-hand-holding"></i> Borrow Book</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKS -->
+      <section class="view hidden" id="view-books">
+        <div class="row">
+          <div>
+            <h2 class="section-title">Books</h2>
+            <p class="muted">Explore new arrivals and popular picks.</p>
+          </div>
+        </div>
+
+        <div class="books-hero">
+          <div class="books-hero-text">
+            <h3>Experience our <span>New Exclusive</span> Books</h3>
+            <p>
+              Manage your library collection with a clean visual catalog.
+              Add books, browse covers, and borrow in one click.
+            </p>
+            <button class="btn primary" id="openAddBook">
+              <i class="fa-solid fa-plus"></i> Add a Book
+            </button>
+          </div>
+
+          <div class="books-hero-card">
+            <div class="mini-form">
+              <div class="field">
+                <label>Title</label>
+                <input id="bookTitle" placeholder="e.g. Database System Concepts" />
+              </div>
+              <div class="field">
+                <label>ISBN</label>
+                <input id="bookIsbn" placeholder="e.g. 978..." />
+              </div>
+              <div class="field">
+                <label>Year</label>
+                <input id="bookYear" type="number" placeholder="2020" />
+              </div>
+              <div class="field">
+                <label>Copies</label>
+                <input id="bookCopies" type="number" placeholder="3" />
+              </div>
+              <button class="btn soft" id="saveBookBtn">
+                <i class="fa-solid fa-floppy-disk"></i> Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="books-toolbar">
+          <div class="search small">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="booksSearch" placeholder="Search books by title / ISBN / year..." />
+          </div>
+
+          <div class="chip-group">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="available">Available</button>
+            <button class="chip" data-filter="low">Low Stock</button>
+          </div>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+      </section>
+
+      <!-- MEMBERS -->
+      <section class="view hidden" id="view-members">
+        <div class="row">
+          <h2 class="section-title">Members</h2>
+        </div>
+
+        <div class="panel">
+          <div class="filters">
+            <div class="field">
+              <label>Full Name</label>
+              <input id="memberName" placeholder="e.g. Hana Shaimi" />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="memberEmail" placeholder="hana@email.com" />
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input id="memberPhone" placeholder="+212..." />
+            </div>
+            <div class="field">
+              <label>Address</label>
+              <input id="memberAddress" placeholder="City, Street..." />
+            </div>
+
+            <button class="btn primary" id="saveMemberBtn">
+              <i class="fa-solid fa-floppy-disk"></i> Save
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th class="right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="membersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BORROW/RETURN -->
+      <section class="view hidden" id="view-borrow">
+        <div class="row">
+          <h2 class="section-title">Borrow / Return</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Borrow book</h2>
+              <span class="muted">Creates a borrow_transaction row</span>
+            </div>
+
+            <div class="form">
+              <div class="field">
+                <label>Member</label>
+                <select id="borrowMember"></select>
+              </div>
+
+              <div class="field">
+                <label>Book</label>
+                <select id="borrowBook"></select>
+              </div>
+
+              <div class="field">
+                <label>Due date</label>
+                <input id="dueDate" type="date" />
+              </div>
+
+              <button class="btn primary" id="borrowBtn">
+                <i class="fa-solid fa-hand-holding"></i> Borrow
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Return book</h2>
+              <span class="muted">Sets return_date + restores copies</span>
+            </div>
+
+            <div class="form">
+              <div class="field">
+                <label>Active borrow</label>
+                <select id="returnBorrow"></select>
+              </div>
+
+              <div class="field">
+                <label>Fine (optional)</label>
+                <input id="returnFine" type="number" placeholder="0" />
+              </div>
+
+              <button class="btn primary" id="returnBtn">
+                <i class="fa-solid fa-rotate-left"></i> Return
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Borrow transactions</h2>
+            <span class="muted">return_date = NULL means currently borrowed</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Book</th>
+                  <th>Borrow</th>
+                  <th>Due</th>
+                  <th>Return</th>
+                  <th>Fine</th>
+                </tr>
+              </thead>
+              <tbody id="borrowsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- ✅ SCRIPTS: Supabase first, then app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
